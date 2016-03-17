@@ -5,3 +5,5 @@
 - Actor Settings
 - Skill Motion
 - Skill Settings
+
+## Installation
