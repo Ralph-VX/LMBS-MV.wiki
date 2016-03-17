@@ -1,5 +1,4 @@
-#Welcome To Using Guide of LMBS for MV!
-## Table of Contents
+# Table of Contents
 - [Installation](#installation)
 - [Resource Placement](#resource-placement)
 - [Battler Settings](#battler-settings)
