@@ -7,3 +7,4 @@
 - Skill Settings
 
 ## Installation
+  Download [LinearMotionBattleSystem_Core.js](../blob/master/LinearMotionBattleSystem_Core.js)
