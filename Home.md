@@ -1,6 +1,6 @@
 #Welcome To Using Guide of LMBS for MV!
 ## Table of Contents
-- [[Installation|#installation]]
+- [Installation](#installation)
 - Resource Placement
 - Actor Settings
 - Skill Motion
