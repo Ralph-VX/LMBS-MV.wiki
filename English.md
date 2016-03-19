@@ -30,4 +30,5 @@ When the project is deployed with option 'exclude unused files', these image fol
 - `<Ai Class=[s]>`, replace `[s]` with the name of AI class. This is the advanced option, and should not be used when you can't scripting. This note tag can be applied both Actor and Enemy.
 
 ## Skill Motion
-  Skill Motion is a list of commands that decides how battler will move in battle when he performed the skill. To set the skill motion, add `<Skill Motion>` and `</Skill Motion>` in note of the skill. Lines between these tag will be the commands that processed in
+  Skill Motion is a list of commands that decides how battler will move in battle when he performed the skill/item. To set the skill motion, add `<Skill Motion>` and `</Skill Motion>` in note of the skill. Lines between these tag will be the commands that processed in battle.
+  Skill Motion can also be set through predefined json files placed under `data/motions' folder (create it manually). To use this way, insert `<Skill Motion=[fn]>` into the note of skill/item, replace `[fn]` with the file name of the json file exclude the extension.
