@@ -21,7 +21,7 @@ When the project is deployed with option 'exclude unused files', these image fol
 
 ## Battler Settings
   You can Add following liens in battler's Note to set some properties of battler in battle.
-- `<Move Speed=[n]>`, replace `[n]` with any value. Set the speed of movement for the battler. This note tag can be applied to both Actor and Enemy.
+- `<Move Speed=[n]>`, replace `[n]` with any value. Set the speed of movement in battle for the battler. This note tag can be applied to both Actor and Enemy.
 - `<<Battler Name=[s]>`, replace `[s]` with any string. Set the folder name for battler that contains the Image files for it. This note tag can be applied on both Actor and Enemy.
 - `<Attack Skill Set [n1]=[n2]>`, replace `[n1]` with one of number from `0`,`2`,`4`,`6`,`8`. representing the direction, and `[n2]` with a value of skill ID. Set the Normal Attack performed with each direction key holding. This note tag can only be applied to Actor.
 - `<Target Type=[type]>`, replace `[type]` with one of following strings: `Nearest`,`Farest`,`HighestHP`,`LowestHP`. Set the targeting type for the battler. This note tag can be applied to both Actor and Enemy. This feature is near-broken currently.
@@ -31,4 +31,17 @@ When the project is deployed with option 'exclude unused files', these image fol
 
 ## Skill Motion
   Skill Motion is a list of commands that decides how battler will move in battle when he performed the skill/item. To set the skill motion, add `<Skill Motion>` and `</Skill Motion>` in note of the skill. Lines between these tag will be the commands that processed in battle.
-  Skill Motion can also be set through predefined json files placed under `data/motions' folder (create it manually). To use this way, insert `<Skill Motion=[fn]>` into the note of skill/item, replace `[fn]` with the file name of the json file exclude the extension.
+  Skill Motion can also be set through predefined json files placed under `data/motions' folder (create it manually). To use this way, insert `<Skill Motion=[fn]>` into the note of skill/item, replace `[fn]` with the file name of the json file exclude the extension. this json file should contains an array, each elements of the array is one command of motion equivalent to the string commands. The format of object will be described at below sections too.
+  Following is the commands can be used in:
+- `ChangePose [posename]`, replace `[posename]` to the name of 'pose', or the name of the Image file placed in the corresponding folder. The name should **NOT** contains the parameter part (i.e. write `Stand` if the file name is `Stand[F4]`).
+  - The corresponding json format for this command is:`{"type":"pose","name":"[posename]"}`
+  - This command change the 'pose' battler is showing to a desired pose. Use this command to show animations stored in different Image files.
+- `FrameForward` 
+  - The corresponding json format for this command is: `{"type":"forward"}`
+  - This command let the frame index of the 'pose' increase for one. use this command combined with Wait command described at below section to show animation for skill.
+- `FrameBackward`
+  - The corresponding json format for this command is: `{"type":"backward"}`
+  - This command let the frame index of the `pose` decrease for one.
+- `Move [dx],[dy],[duration]`, replace `[dx]` with the amount of movement in x-axis, `[dy]` with the amount of movement in y-axis and `[duration]` for the time in frames used to complete this movement. All values are integers.
+  - The corresponding json format for this command is: `{"type":"move","dx":[dx],"dy":[dy],"dur":[duration]}`
+  - This command move the battler in linear motion as described.
