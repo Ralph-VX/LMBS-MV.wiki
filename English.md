@@ -44,4 +44,4 @@ When the project is deployed with option 'exclude unused files', these image fol
   - This command let the frame index of the `pose` decrease for one.
 - `Move [dx],[dy],[duration]`, replace `[dx]` with the amount of movement in x-axis, `[dy]` with the amount of movement in y-axis and `[duration]` for the time in frames used to complete this movement. All values are integers.
   - The corresponding json format for this command is: `{"type":"move","dx":[dx],"dy":[dy],"dur":[duration]}`
-  - This command move the battler in linear motion as described.
+  - This command move the battler in linear motion as described. This movement will not be interrupted by others except being hit.
