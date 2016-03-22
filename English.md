@@ -32,6 +32,7 @@ When the project is deployed with option 'exclude unused files', these image fol
 ## Skill Motion
   Skill Motion is a list of commands that decides how battler will move in battle when he performed the skill/item. To set the skill motion, add `<Skill Motion>` and `</Skill Motion>` in note of the skill. Lines between these tag will be the commands that processed in battle.
   Skill Motion can also be set through predefined json files placed under `data/motions' folder (create it manually). To use this way, insert `<Skill Motion=[fn]>` into the note of skill/item, replace `[fn]` with the file name of the json file exclude the extension. this json file should contains an array, each elements of the array is one command of motion equivalent to the string commands. The format of object will be described at below sections too.
+  The command will be processed one-by-one in same frame, until there have a 'pause' in the command, or the command list is end.
   Following is the commands can be used in:
 - `ChangePose [posename]`, replace `[posename]` to the name of 'pose', or the name of the Image file placed in the corresponding folder. The name should **NOT** contains the parameter part (i.e. write `Stand` if the file name is `Stand[F4]`).
   - The corresponding json format for this command is:`{"type":"pose","name":"[posename]"}`
@@ -45,3 +46,13 @@ When the project is deployed with option 'exclude unused files', these image fol
 - `Move [dx],[dy],[duration]`, replace `[dx]` with the amount of movement in x-axis, `[dy]` with the amount of movement in y-axis and `[duration]` for the time in frames used to complete this movement. All values are integers.
   - The corresponding json format for this command is: `{"type":"move","dx":[dx],"dy":[dy],"dur":[duration]}`
   - This command move the battler in linear motion as described. This movement will not be interrupted by others except being hit.
+- `Wait [duration]`, replace `[duration]` as the amount of time in frame.
+  - The corresponding json format for this command is: `{"type":"wait","dur":[duration]}`
+  - This command will pause the process of command, and stop the processing for [duration] frames.
+- `StartInput`
+  - The corresponding json format for this command is: `{"type":"startinput"}`
+  - When this command is triggered, system will start to accept input from Player/AI for chaining skill. This state will be kept until the skill motion finish, or `EndInput` command is be triggered.
+- `EndInput`
+  - The corresponding json format for this command is: `{"type":"endinput"}`
+  - When this command is triggered, system will stop to accept input from Player/AI.
+- `StartDamage [rectx],[recty],[rectwidth],[rectheight],[damagePercent],[knockbackx],[knockbacky],[knockbackdir]`, replace `[rectx]`,`[recty]`,`[rectwidth]`,`[rectheight]` with the property of the rect that will apply the damage, [damagePercent] with the percentage of damage deal by this damage action, and `[knockbackx]`,`[knockbacky]` with the amount of power battler will be knockback when hit by this skill, `[knockbackdir]` with the a 
