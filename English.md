@@ -57,4 +57,23 @@ When the project is deployed with option 'exclude unused files', these image fol
   - When this command is triggered, system will stop to accept input from Player/AI.
 - `StartDamage [rectx],[recty],[rectwidth],[rectheight],[damagePercent],[knockbackx],[knockbacky],[knockbackdir]`, replace `[rectx]`,`[recty]`,`[rectwidth]`,`[rectheight]` with the property of the rect that will apply the damage, `[damagePercent]` with the percentage of damage deal by this damage action, and `[knockbackx]`,`[knockbacky]` with the amount of power battler will be knockback when hit by this skill, `[knockbackdir]` to set how knockback's x direction will be.
   - The corresponding json format for this command is: `{"type":"startdamage","rect":{"x":[rectx],"y":[recty],"width":[rectwidth],"height":[rectheight]},"damage":[damagePercent],"knockback":{"x":[knockbackx],"y":[knockbacky]},"knockdir":[knockbackdir]}`
-  - This command inform system to start deal damage. Damage value is same to the result of formula set in Skill/Item, multiply the value of `[damagePercent]`. One command will only deal damage to same target one time. `[knockbackdir]` can be 1 or 0. When this is set to 1, the knockback will be opposite direction of battler's current facing, otherwise it is same direction.
+  - This command inform system to start deal damage in specified Rectangular area. The 0,0 coordinate for this rectangle is the position of battler, and positive x-axis will be the battler's facing direction. Damage value is same to the result of formula set in Skill/Item, multiply the value of `[damagePercent]`. One command will only deal damage to same target one time. `[knockbackdir]` can be 1 or 0. When this is set to 1, the knockback will be opposite direction of battler's current facing, otherwise it is same direction.
+- `EndDamage`
+  - The corresponding json format for this command is: `{"type":"enddamage"}`
+  - This command inform system to not deal damage anymore, until another StartDamage command is triggered.
+- `Projectile [classname],[parameters]`, replacing `[classname]` to the name of the class object for projectile object that will be created, and `[parameters]` with the comma-separated arguments required by the class object.
+  - corresponding json format for this command is: `{"type":"projectile","classname":[classname],"parameters":[parameters]}`
+  - See detailed information at [Projectiles](#projectiles)
+- `LetFall`
+  - The corresponding json format for this command is: `{"type":"letfall"}`
+  - This command let battler falling when it is not at ground as regular. In default this falling will not start when motion is playing.
+- `NoFall`
+  - The corresponding json format for this command is: `{"type":"nofall"}`
+  - This command let battler to not falling when it is not at ground. This is the default setting when a skill motion is playing.
+- `WaitFall`
+  - The corresponding json format for this command is: `{"type":"nofall","dur":1}`
+  - This command pause the command process until system detect the battler is at ground.
+- `WaitCast [duration]`, replacing `[duration]` with the time to pause command process.
+  - The corresponding json format for this command is: `{"type":"waitcast","dur":[duration]}`
+  - This command is same as the combination of `ChangePose Cast` and `Wait [duration]`
+- `Rotation [angle],[direction]
