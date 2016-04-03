@@ -76,4 +76,5 @@ When the project is deployed with option 'exclude unused files', these image fol
 - `WaitCast [duration]`, replacing `[duration]` with the time to pause command process.
   - The corresponding json format for this command is: `{"type":"waitcast","dur":[duration]}`
   - This command is same as the combination of `ChangePose Cast` and `Wait [duration]`
-- `Rotation [angle],[direction]
+- `Rotation [angle],[direction],[duration], replace `[angle]` with the angle want the batter be, where 0 is normal angle, `[direction]` as the direction of rotation, where 4 represents counter-clockwise and 6 represents clockwise, and `[duration]` with the time this rotation need to perform, in frame. 
+###Projectile
