@@ -16,6 +16,7 @@
 - `L`, when this letter presence in parameter, system will loop the 'pose' when Creator is not handling it through skill motion.
 - `H[n]`, where `[n]` should replace by a value. This represent the actual height of the 'pose'. This height will be used as the 'hit box' of the character if provided. Note that when plugin parameter `Fix Character Size` is set to true, this parameter will have no effect except the 'pose' is named as 'Stand'.
 - `W[n]`, where `[n]` should replace by a value. This represent the actual width of the 'pose'. This width will be used as the 'hit box' of the character if provided. Note that when plugin parameter `Fix Character Size` is set to true, this parameter will have no effect except the 'pose' is named as 'Stand'.
+  Image files for Projectiles are placed in new `img/projectile`. Create it if there haven't one. Image files in this folder can't use above parameters.
 
 When the project is deployed with option 'exclude unused files', these image folders will not included in the deployed project. Please copy the folders to deployed projects manually after the deployment is finished.
 
@@ -82,4 +83,4 @@ When the project is deployed with option 'exclude unused files', these image fol
   Projectile is a special sprite generated during the skill motion. These sprite have a pre-defined movements and properties, and can be customized (in some way) through the arguments described in the motion list.
   Currently, there have two Projectile class that can use in game. Description and the arguments required are:
 - `Sprite_ProjectileLMBS`.
-  - Generates a sprite that will move in a straight line, with desired speed in both x and y direction, and can deal a desired amount of damage when collide with some battlers.
+  - Generates a sprite that will move in a straight line, with desired speed in both x and y direction, and can deal a desired amount of damage when collide with some battlers. Parameter
