@@ -83,4 +83,19 @@ When the project is deployed with option 'exclude unused files', these image fol
   Projectile is a special sprite generated during the skill motion. These sprite have a pre-defined movements and properties, and can be customized (in some way) through the arguments described in the motion list.
   Currently, there have two Projectile class that can use in game. Description and the arguments required are:
 - `Sprite_ProjectileLMBS`.
-  - Generates a sprite that will move in a straight line, with desired speed in both x and y direction, and can deal a desired amount of damage when collide with some battlers. Parameter
+  - Generates a sprite that will move in a straight line, with desired speed in both x and y direction, and can deal a desired amount of damage when collide with battler(s). Parameter is as following, separated by comma.
+  - File name of the projectile image file, without extension.
+  - Amount of frames in the image.
+  - Speed of animation.
+  - Speed in x direction
+  - Speed in y direction.
+  - Percentage of damage deal to battler.
+  - Knockback in x direction.
+  - Knockback in y direction.
+  - Direction of knockback, 1 for opposite and 0 for same direction with user.
+- `Sprite_AnimationLMBS`
+  - Generate a sprite that will play an animation defined in database. This animation can be mirrored and delayed, and can be set to follow a battler. Parameter is as following, separated by comma.
+  - Target of the animation as the origin. can be one of following: `target`, to let the origin of animation be the position of current target. `user`, to let the origin of animation to be the position of user. `screen` to let the origin of animation to be the top-left of the screen.
+  - Difference in X direction from origin, can be negative number.
+  - Difference in Y direction from origin, can be negative number.
+  - filename of json descriptor 
