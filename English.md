@@ -76,8 +76,8 @@ When the project is deployed with option 'exclude unused files', these image fol
   - This command pause the command process until system detect the battler is at ground.
 - `WaitCast [duration]`, replacing `[duration]` with the time to pause command process.
   - The corresponding json format for this command is: `{"type":"waitcast","dur":[duration]}`
-  - This command is same as the combination of `ChangePose Cast` and `Wait [duration]` 
-- `Rotation [angle],[direction],[duration], replace `[angle]` with the angle want the batter be, where 0 is normal angle, `[direction]` as the direction of rotation, where 4 represents counter-clockwise and 6 represents clockwise, and `[duration]` with the time this rotation need to perform, in frame. 
+  - This command is same as the combination of `ChangePose Cast` and `Wait [duration]`
+- `Rotation [angle],[direction],[duration]`, replace `[angle]` with the angle want the batter be, where 0 is normal angle, `[direction]` as the direction of rotation, where 4 represents counter-clockwise and 6 represents clockwise, and `[duration]` with the time this rotation need to perform, in frame. 
 
 ###Projectile
   Projectile is a special sprite generated during the skill motion. These sprite have a pre-defined movements and properties, and can be customized (in some way) through the arguments described in the motion list.
