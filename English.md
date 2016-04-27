@@ -95,7 +95,14 @@ When the project is deployed with option 'exclude unused files', these image fol
   - Direction of knockback, 1 for opposite and 0 for same direction with user.
 - `Sprite_AnimationLMBS`
   - Generate a sprite that will play an animation defined in database. This animation can be mirrored and delayed, and can be set to follow a battler. Parameter is as following, separated by comma.
-  - Target of the animation as the origin. can be one of following: `target`, to let the origin of animation be the position of current target. `user`, to let the origin of animation to be the position of user. `screen` to let the origin of animation to be the top-left of the screen.
-  - Difference in X direction from origin, can be negative number.
-  - Difference in Y direction from origin, can be negative number.
-  - filename of json descriptor 
+    1. Target of the animation as the origin. can be one of following: `target`, to let the origin of animation be the position of current target. `user`, to let the origin of animation to be the position of user. `screen` to let the origin of animation to be the top-left of the screen.
+    2. Difference in X direction from origin, can be negative number.
+    3. Difference in Y direction from origin, can be negative number.
+    4. filename of json descriptor placed under `data/animations/` folder (create one if there doesn't exist), descriptor will be described in [Animation Descriptor](#animation-descriptor) section.
+    5. Animation id that will displayed
+    6. Delay in frame to show the animation. Just provided as the core have it.
+    7. Show animation in mirror or not. `true` stands for yes, `false` stands for no, and `null` stands for "depends on user's facing".
+    8. will the animation follow the target. `true` stands for yes and `false` stands for no.
+
+####Animation Descriptor
+A json file contains an object, having fields named as numbers (e.g. `"1"`,`"2"` and so on). Each numbers represents the frame in the animation, and the values for the fields will be an array of objects similar to the object for "StartDamage" in [Skill Motion](#skill-motion) section. only differents is that the origin point of the damage rect is the coordinate of Target.
