@@ -3,7 +3,7 @@
 - [Resource Placement](#resource-placement)
 - [Battler Settings](#battler-settings)
 - [Skill Motion](#skill-motion)
-- Skill Settings
+- [Skill Settings](#skill-settings)
 
 ## Installation
   Download [LinearMotionBattleSystem_Core.js](../blob/master/LinearMotionBattleSystem_Core.js) and put it into `/js/plugins/` folder under your project. Then enable it in Plugin Manager.
@@ -111,3 +111,17 @@ When the project is deployed with option 'exclude unused files', these image fol
 
 ####Animation Descriptor
 A json file contains an object, having fields named as numbers (e.g. `"1"`,`"2"` and so on). Each numbers represents the frame in the animation, and the values for the fields will be an array of objects similar to the object for "StartDamage" in [Skill Motion](#skill-motion) section. only differents is that the origin point of the damage rect is the coordinate of Target.
+
+##Skill Settings
+  There have several parameters can be set for each skills, define its properties that will be used when battler using it. All these parameters are set by add note tags into the note of the skill.
+- `<Skill Priority:[num]>`: Set the priority of the skill. when the `[num]` is positivie number, battler can only use skill with higher priority when he already casted a skill.
+    - e.g. try to cast a skill with priority 1 while casting skill with priority 0
+      - OK
+    - e.g. try to cast a skill with priority 1 while casting skill with priority 2
+      - Not Possible
+  - Skills with priority 0 can be casted while casting skill with same priority. This is use to implement Normal Attacks that can be used one-by-one.
+  - Skills with priority -1 can be casted after any skills, but can't let any skills casted after it.
+  - Skills with priority -2 can be casted after any skills, and allow any skills be casted after it.
+- `<Attack Skill Set [n1]:[n2]>`: Same as the one set to Actors. This command allow a skill have its own Normal Attack chains. Note that skill prioritiy's restriction is still applied on these skills.
+- `<Skill Range:[num]>`: Set the theological range of the skill. `[num]` refers to the distance in pixels. This note tag is used by AIs to determine which skills is to used, and when to use. When this note tag is not been set, System will try to search through the skill motion and find first StartDamage command to calculate range.
+- `<Aerial Cast:[id]>`: Set the skill will be casted when this skill is used mid-air. `[id]` refers to the skill/item id that will be casted. When id is 0, this skill is casted straightly. When this tag is not set, the skill is not castable mid-air.
