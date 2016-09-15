@@ -10,13 +10,13 @@
   There have several plugin parameters your can change in Plugin Manager to customize the behavior of your game.
 
 ## Resource Placement
-  Image files for Battler is placed in new folders under `img/sv_actors` for Actors and `img/sv_enemies` for Enemies.
-  Folder should named as the battler name chosen in Data Base. Actual Images shown in game are placed inside this folder separated for each motions, named 'pose'. The filename should in format of `Name[parameters]`, where name is the name of the 'pose' image is representing, and 'parameters' describes some traits of the 'pose'.
-  Parameters can have following types. Note that the order is not defined, and not all parameters is required. When No parameter is presented, the brackets (`[]`) should still presence.
-- `L`, when this letter presence in parameter, system will loop the 'pose' when Creator is not handling it through skill motion.
-- `H[n]`, where `[n]` should replace by a value. This represent the actual height of the 'pose'. This height will be used as the 'hit box' of the character if provided. Note that when plugin parameter `Fix Character Size` is set to true, this parameter will have no effect except the 'pose' is named as 'Stand'.
-- `W[n]`, where `[n]` should replace by a value. This represent the actual width of the 'pose'. This width will be used as the 'hit box' of the character if provided. Note that when plugin parameter `Fix Character Size` is set to true, this parameter will have no effect except the 'pose' is named as 'Stand'.
-  Image files for Projectiles are placed in new `img/projectile`. Create it if there haven't one. Image files in this folder can't use above parameters.
+  Image files for Battler are placed in new folders under `img/sv_actors` for both Actors and Enemies.
+  The folder should be named as the battler name chosen in Data Base. Actual Images shown in the game are placed inside this folder separated for each motion, named 'pose'. The filename should in the format of `Name[parameters]`, where the name is the name of the 'pose' image is representing, and 'parameters' describes some traits of the 'pose'.
+  Parameters can have following types. Note that the order is not defined and not all parameters are required. When No parameter is presented, the brackets can be omitted.
+- `L`, when this letter presence in parameter, the system will loop the 'pose' when Creator is not handling it through skill motion.
+- `H[n]`, where `[n]` should replace by a value. This represents the actual height of the 'pose'. This height will be used as the 'hit box' of the character if provided. Note that when plugin parameter `Fix Character Size` is set to true, this parameter will have no effect except the 'pose' is named as 'Stand'.
+- `W[n]`, where `[n]` should replace by a value. This represents the actual width of the 'pose'. This width will be used as the 'hit box' of the character if provided. Note that when plugin parameter `Fix Character Size` is set to true, this parameter will have no effect except the 'pose' is named as 'Stand'.
+  Image files for Projectiles are placed in new `img/projectile`. Create it if there haven't one. Image files in this folder can't use parameters.
 
 When the project is deployed with option 'exclude unused files', these image folders will not included in the deployed project. Please copy the folders to deployed projects manually after the deployment is finished.
 
@@ -33,16 +33,16 @@ When the project is deployed with option 'exclude unused files', these image fol
 ## Skill Motion
   Skill Motion is a list of commands that decides how battler will move in battle when he performed the skill/item. To set the skill motion, add `<Skill Motion>` and `</Skill Motion>` in note of the skill. Lines between these tag will be the commands that processed in battle.
   Skill Motion can also be set through predefined json files placed under `data/motions' folder (create it manually). To use this way, insert `<Skill Motion:[fn]>` into the note of skill/item, replace `[fn]` with the file name of the json file exclude the extension. this json file should contains an array, each elements of the array is one command of motion equivalent to the string commands. The format of object will be described at below sections too.
-  The command will be processed one-by-one in same frame, until there have a 'pause' in the command, or the command list is end.
+  The command will be processed one-by-one in the same frame until there have a 'pause' in the command, or the command list is the end.
   Following is the commands can be used in:
 - `ChangePose [posename]`, replace `[posename]` to the name of 'pose', or the name of the Image file placed in the corresponding folder. The name should **NOT** contains the parameter part (i.e. write `Stand` if the file name is `Stand[F4]`).
   - The corresponding json format for this command is:`{"type":"pose","name":"[posename]"}`
   - This command change the 'pose' battler is showing to a desired pose. Use this command to show animations stored in different Image files.
 - `FrameForward` 
-  - The corresponding json format for this command is: `{"type":"forward"}`
+  - The corresponding JSON format for this command is: `{"type":"forward"}`
   - This command let the frame index of the 'pose' increase for one. use this command combined with Wait command described at below section to show animation for skill.
 - `FrameBackward`
-  - The corresponding json format for this command is: `{"type":"backward"}`
+  - The corresponding JSON format for this command is: `{"type":"backward"}`
   - This command let the frame index of the `pose` decrease for one.
 - `Move [dx],[dy],[duration]`, replace `[dx]` with the amount of movement in x-axis, `[dy]` with the amount of movement in y-axis and `[duration]` for the time in frames used to complete this movement. All values are integers.
   - The corresponding json format for this command is: `{"type":"move","dx":[dx],"dy":[dy],"dur":[duration]}`
@@ -51,7 +51,7 @@ When the project is deployed with option 'exclude unused files', these image fol
   - The corresponding json format for this command is: `{"type":"wait","dur":[duration]}`
   - This command will pause the process of command, and stop the processing for [duration] frames.
 - `StartInput`
-  - The corresponding json format for this command is: `{"type":"startinput"}`
+  - The corresponding JSON format for this command is: `{"type":"startinput"}`
   - When this command is triggered, system will start to accept input from Player/AI for chaining skill. This state will be kept until the skill motion finish, or `EndInput` command is be triggered.
 - `EndInput`
   - The corresponding json format for this command is: `{"type":"endinput"}`
@@ -60,20 +60,20 @@ When the project is deployed with option 'exclude unused files', these image fol
   - The corresponding json format for this command is: `{"type":"startdamage","rect":{"x":[rectx],"y":[recty],"width":[rectwidth],"height":[rectheight]},"damage":[damagePercent],"knockback":{"x":[knockbackx],"y":[knockbacky]},"knockdir":[knockbackdir]}`
   - This command inform system to start deal damage in specified Rectangular area. The 0,0 coordinate for this rectangle is the position of battler, and positive x-axis will be the battler's facing direction. Damage value is same to the result of formula set in Skill/Item, multiply the value of `[damagePercent]`. One command will only deal damage to same target one time. `[knockbackdir]` can be 1 or 0. When this is set to 1, the knockback will be opposite direction of battler's current facing, otherwise it is same direction.
 - `EndDamage`
-  - The corresponding json format for this command is: `{"type":"enddamage"}`
+  - The corresponding JSON format for this command is: `{"type":"enddamage"}`
   - This command inform system to not deal damage anymore, until another StartDamage command is triggered.
 - `Projectile [classname],[parameters]`, replacing `[classname]` to the name of the class object for projectile object that will be created, and `[parameters]` with the comma-separated arguments required by the class object.
   - corresponding json format for this command is: `{"type":"projectile","classname":[classname],"parameters":[parameters]}`
   - See detailed information at [Projectiles](#projectiles)
 - `LetFall`
-  - The corresponding json format for this command is: `{"type":"letfall"}`
-  - This command let battler falling when it is not at ground as regular. In default this falling will not start when motion is playing.
+  - The corresponding JSON format for this command is: `{"type":"letfall"}`
+  - This command lets battler falling when it is not at the ground as regular. In default, this falling will not start when motion is playing.
 - `NoFall`
-  - The corresponding json format for this command is: `{"type":"nofall"}`
-  - This command let battler to not falling when it is not at ground. This is the default setting when a skill motion is playing.
+  - The corresponding JSON format for this command is: `{"type":"nofall"}`
+  - This command lets battler to not falling when it is not at the ground. This is the default setting when a skill motion is playing.
 - `WaitFall`
-  - The corresponding json format for this command is: `{"type":"nofall","dur":1}`
-  - This command pause the command process until system detect the battler is at ground.
+  - The corresponding JSON format for this command is: `{"type":"nofall","dur":1}`
+  - This command pauses the command process until system detect the battler is at ground.
 - `WaitCast [duration]`, replacing `[duration]` with the time to pause command process.
   - The corresponding json format for this command is: `{"type":"waitcast","dur":[duration]}`
   - This command is same as the combination of `ChangePose Cast` and `Wait [duration]`
@@ -81,14 +81,14 @@ When the project is deployed with option 'exclude unused files', these image fol
   - The corresponding json format for this command is `{"type":"rotation","rotation":[angle],"dir":[direction],"dur":[duration]}`
   - This command let the battler sprite rotate to a desired angle. This angle will be retained until the motion finish.
 - `SetHitStop [length]`, replace `[length]` with the length of the hit-stop preferred in later motion.
-  - The corresponding json format for this command is `{"type":"sethitstop","length":[length]}`
-  - Set the hit-stop when the skill damage some battler. Default value is 15. Changed value will retained until the motion finish.
+  - The corresponding JSON format for this command is `{"type":"sethitstop","length":[length]}`
+  - Set the hit-stop when the skill damages some battler. The default value is 15. Changed value will be retained until the motion finish.
 
 ###Projectile
-  Projectile is a special sprite generated during the skill motion. These sprite have a pre-defined movements and properties, and can be customized (in some way) through the arguments described in the motion list.
-  Currently, there have two Projectile class that can use in game. Description and the arguments required are:
+  The projectile is a special sprite generated during the skill motion. This sprite has a pre-defined movement and properties, and can be customized (in some way) through the arguments described in the motion list.
+  Currently, there has two Projectile class that can use in a game. Description and the arguments required are:
 - `Sprite_ProjectileLMBS`.
-  - Generates a sprite that will move in a straight line, with desired speed in both x and y direction, and can deal a desired amount of damage when collide with battler(s). Parameter is as following, separated by comma.
+  - Generates a sprite that will move in a straight line, with desired speed in both x and y-direction, and can deal a desired amount of damage when collide with battler(s). Parameter is as following, separated by comma.
   - File name of the projectile image file, without extension.
   - Amount of frames in the image.
   - Speed of animation.
@@ -99,7 +99,7 @@ When the project is deployed with option 'exclude unused files', these image fol
   - Knockback in y direction.
   - Direction of knockback, 1 for opposite and 0 for same direction with user.
 - `Sprite_AnimationLMBS`
-  - Generate a sprite that will play an animation defined in database. This animation can be mirrored and delayed, and can be set to follow a battler. Parameter is as following, separated by comma.
+  - Generate a sprite that will play an animation defined in the database. This animation can be mirrored and delayed, and can be set to follow a battler. The parameter is as following, separated by a comma.
     1. Target of the animation as the origin. can be one of following: `target`, to let the origin of animation be the position of current target. `user`, to let the origin of animation to be the position of user. `screen` to let the origin of animation to be the top-left of the screen.
     2. Difference in X direction from origin, can be negative number.
     3. Difference in Y direction from origin, can be negative number.
